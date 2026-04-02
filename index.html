@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Toilet Cleaning Status Form</title>
+<style>
+    body { font-family: Arial; background: #f4f6f8; padding: 20px; }
+    form { max-width: 800px; margin: auto; background: #fff; padding: 20px; border-radius: 10px; box-shadow: 0 0 10px rgba(0,0,0,0.1);}
+    h2 { text-align: center; }
+    label { font-weight: bold; display: block; margin-top: 10px; }
+    input, select { width: 100%; padding: 8px; margin-top: 5px; border-radius: 5px; border: 1px solid #ccc; }
+    .row { display: flex; gap: 10px; }
+    .row div { flex: 1; }
+    button { margin-top: 20px; padding: 10px; width: 100%; background: green; color: white; border: none; border-radius: 5px; font-size: 16px; }
+</style>
+</head>
+<body>
+
+<h2>Toilet Cleaning Status Form</h2>
+
+<form onsubmit="submitForm(event)">
+
+    <label>Sr. No</label>
+    <select id="srno" onchange="fillData()">
+        <option value="">Select</option>
+        <option value="1">1</option>
+        <option value="2">2</option>
+        <option value="3">3</option>
+        <option value="4">4</option>
+        <option value="5">5</option>
+        <option value="6">6</option>
+        <option value="7">7</option>
+        <option value="8">8</option>
+        <option value="9">9</option>
+        <option value="10">10</option>
+        <option value="11">11</option>
+        <option value="12">12</option>
+    </select>
+
+    <label>Address</label>
+    <input type="text" id="address" readonly>
+
+    <div class="row">
+        <div>
+            <label>Urinal</label>
+            <input type="number" id="urinal" readonly>
+        </div>
+        <div>
+            <label>Male</label>
+            <input type="number" id="male" readonly>
+        </div>
+        <div>
+            <label>Female</label>
+            <input type="number" id="female" readonly>
+        </div>
+    </div>
+
+    <label>Status</label>
+    <select id="status" required>
+        <option value="">Select</option>
+        <option value="Completed">✔️ Completed</option>
+        <option value="Not Completed">❌ Not Completed</option>
+    </select>
+
+    <label>Date & Time (Auto)</label>
+    <input type="text" id="datetime" readonly>
+
+    <button type="submit">Submit</button>
+
+</form>
+
+<script>
+const data = {
+    "1": {address: "Near Railway Phathak", urinal: 5, male: 1, female: 1},
+    "2": {address: "Near DHBVN Office", urinal: 4, male: 1, female: 2},
+    "3": {address: "Near Vaish School (rest house)", urinal: 3, male: 1, female: 1},
+    "4": {address: "Near Rajal Halwai Budho Mata", urinal: 3, male: 0, female: 1},
+    "5": {address: "Near Vegetable Market", urinal: 3, male: 0, female: 1},
+    "6": {address: "Old Grain Market Gate1", urinal: 2, male: 0, female: 1},
+    "7": {address: "Old Grain Market Gate2", urinal: 4, male: 0, female: 1},
+    "8": {address: "Near Paras Ram School College Road", urinal: 2, male: 1, female: 1},
+    "9": {address: "Community Toilet in Valmiki Basti", urinal: 3, male: 4, female: 3},
+    "10": {address: "Mini Secretariat Near Kila Ground", urinal: 2, male: 1, female: 1},
+    "11": {address: "MC Office Ground Floor", urinal: 3, male: 2, female: 3},
+    "12": {address: "Near Civil Hospital", urinal: 3, male: 0, female: 0}
+};
+
+function fillData() {
+    let sr = document.getElementById("srno").value;
+    if(data[sr]) {
+        document.getElementById("address").value = data[sr].address;
+        document.getElementById("urinal").value = data[sr].urinal;
+        document.getElementById("male").value = data[sr].male;
+        document.getElementById("female").value = data[sr].female;
+    } else {
+        document.getElementById("address").value = "";
+        document.getElementById("urinal").value = "";
+        document.getElementById("male").value = "";
+        document.getElementById("female").value = "";
+    }
+}
+
+function submitForm(e) {
+    e.preventDefault();
+    let dataToSend = {
+        srno: document.getElementById("srno").value,
+        address: document.getElementById("address").value,
+        urinal: document.getElementById("urinal").value,
+        male: document.getElementById("male").value,
+        female: document.getElementById("female").value,
+        status: document.getElementById("status").value,
+        datetime: new Date().toLocaleString()
+    };
+    document.getElementById("datetime").value = dataToSend.datetime;
+
+    fetch("https://script.googleusercontent.com/macros/echo?user_content_key=AWDtjMVnXTkXTxChb6bR3v-EypPWMqzPyHalSMt7Z1DGJ7062lbxXRmHTLRmN330keLXmRgxDKO8peMrn-HzM4iYizgyuxDLTu1nmnEbC8IDbUNz3QWnXIbtmfWZ4c_TKHTeTaG9Xcr0DsLYBqjJvP5kSrYOzdVzhsnTVoQG7qzQ3l_J087drZ-64sXNlsBvAb8Q31YSq8RxRoBmlHDNPCE9m6OpdJUfpqAORjeB86tWh9r1UygXinHe9b7E4YGR8AOmsv_wBrTjTP2FKkJ-Lk0mwZhyTEZKwDZrpT1SuGq&lib=MImkaKk6Wa8TKwbcgZUBi640q-w3OcpyH", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(dataToSend)
+    })
+    .then(res => res.text())
+    .then(res => alert("✅ Data saved to Google Sheet"))
+    .catch(err => alert("❌ Error: " + err));
+}
+</script>
+
+</body>
+</html>
