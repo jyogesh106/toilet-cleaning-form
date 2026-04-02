@@ -21,7 +21,7 @@
 <form onsubmit="submitForm(event)">
 
     <label>Sr. No</label>
-    <select id="srno" onchange="fillData()">
+    <select id="srno" onchange="fillData()" required>
         <option value="">Select</option>
         <option value="1">1</option>
         <option value="2">2</option>
@@ -102,7 +102,7 @@ function fillData() {
 
 function submitForm(e) {
     e.preventDefault();
-    let dataToSend = {
+    const dataToSend = {
         srno: document.getElementById("srno").value,
         address: document.getElementById("address").value,
         urinal: document.getElementById("urinal").value,
